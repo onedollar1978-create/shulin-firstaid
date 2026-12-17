@@ -1,4 +1,4 @@
-const PREFIX='slpct-first-response-'+self.registration.scope+'-';const CACHE=PREFIX+'v0.2.3';const BASE=self.registration.scope;const URLS=['index.html','manifest.webmanifest','icon-192.png?v=0.2.2','icon-512.png?v=0.2.2','icon-maskable-512.png?v=0.2.2','apple-touch-icon.png?v=0.2.2'].map(f=>new URL(f,BASE).href);
+const PREFIX='slpct-first-response-'+self.registration.scope+'-';const CACHE=PREFIX+'v0.2.4';const BASE=self.registration.scope;const URLS=['index.html','manifest.webmanifest','icon-192.png?v=0.2.2','icon-512.png?v=0.2.2','icon-maskable-512.png?v=0.2.2','apple-touch-icon.png?v=0.2.2'].map(f=>new URL(f,BASE).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
